@@ -7,6 +7,8 @@
 
 
 # Connect to vcluster
+**NOTE**: You must be in eduVPN in order to work with vclusters
+
 1. Open kubeconfig modal by clicking on the action button and then on connect.
 2. Click on the displayed download button to download the kubeconfig file.
 
