@@ -16,12 +16,9 @@ docker push gitlab.lrz.de:5005/<project>/<repository>
 
 Now, your local docker image should be available in the container registry of LRZ GitLab.
 
-The next step is to create a deployment, which will use the pushed image to run a container inside a pod. In order to access the container registry from inside the vcluster, you first need to add a Kubernetes Secret with your credentials. This can be done by running following command: 
-```
-kubectl create secret generic regcred \                                                       
-    --from-file=.dockerconfigjson=~/.docker/config.json \
-    --type=kubernetes.io/dockerconfigjson
-```
+The next step is to create a deployment, which will use the pushed image to run a container inside a pod. In order to access the container registry from inside the vcluster, you first need to add a Kubernetes Secret with your credentials. This can be done by running the following command: 
+
+
 This will create the Secret `regcred` which contains a token to access the GitLab container registry.
 
 After that, a Kubernetes deployment can be created. When specifying the image(s), the Secret with the token must be set within `imagePullSecrets`. An example deployment yaml looks like the following:
