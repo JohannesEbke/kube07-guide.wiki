@@ -1,4 +1,6 @@
-# Deploy local Docker image inside vcluster
+# Deploy local Docker image inside a vcluster
+**NOTE**: You must be in eduVPN in order to work with vclusters
+
 To run your docker images within your vcluster, you first need to have access to a container registry. If you don't have any preferences, you can always use the container registry of LRZ GitLab. Because every GitLab repository has the possibility to additionally act as a container registry. This feature must first be enabled in the repository via `Settings > General > Visibility, project features, permissions > Container registry`.
 
 To log in to the registry, run the following command on your machine:
@@ -49,12 +51,36 @@ spec:
         - name: regcred
 
 ```
-This deployment will create a pod which runs the specified container from the docker registry
+This deployment will create a pod which runs the specified container from the docker registry.
 
+You can read more about this topic [here](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/). 
 
 ###
  
 
 
-# Host web service
-1. To host a web service, you first need to deploy your application to kubernetes 
+# Host web service inside a vcluster
+**NOTE**: You must be in eduVPN in order to work with vclusters
+
+To host a web service inside your vcluster, you simply have to create a Kubernetes Service with the name `http` which points at your desired pod. 
+
+An example service can look like this:
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: http
+spec:
+  selector:
+    app: testapp
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+```
+
+This Kubernetes service targets TCP port 80 on any Pod with the label `app: testapp`.
+Thus, you can access your web service via `https://<username>-<vcluster name>.lab.kube.cs.hm.edu`. 
+
+Note: You can find your username in your kubeconfig
