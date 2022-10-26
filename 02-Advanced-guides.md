@@ -84,3 +84,7 @@ This Kubernetes service targets TCP port 80 on any Pod with the label `app: test
 Thus, you can access your web service via `https://<username>-<vcluster name>.lab.kube.cs.hm.edu`. 
 
 Note: You can find your username in your kubeconfig
+
+
+# Automate deployment with vcluster + GitLab pipeline + kaniko
+Coming soon...
