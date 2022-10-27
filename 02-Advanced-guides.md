@@ -1,5 +1,5 @@
 # Deploy local Docker image inside a vcluster
-**NOTE**: You must be in eduVPN in order to work with vclusters
+**Note**: You must be in eduVPN in order to work with vclusters
 
 To run your docker images within your vcluster, you first need to have access to a container registry. If you don't have any preferences, you can always use the container registry of LRZ GitLab. Because every LRZ GitLab repository has the possibility to additionally act as a container registry. This feature must first be enabled in the repository via `Settings > General > Visibility, project features, permissions > Container registry`.
 
@@ -64,7 +64,7 @@ You can read more about this topic [here](https://kubernetes.io/docs/tasks/confi
 
 
 # Host web service inside a vcluster
-**NOTE**: You must be in eduVPN in order to work with vclusters
+**Note**: You must be in eduVPN in order to work with vclusters
 
 To host a web service inside your vcluster which is accessible inside the network of the university, you simply have to create a Kubernetes Service with the name `http` which points at your desired pod. 
 
