@@ -1,7 +1,7 @@
 # Deploy local Docker image inside a vcluster
 **NOTE**: You must be in eduVPN in order to work with vclusters
 
-To run your docker images within your vcluster, you first need to have access to a container registry. If you don't have any preferences, you can always use the container registry of LRZ GitLab. Because every GitLab repository has the possibility to additionally act as a container registry. This feature must first be enabled in the repository via `Settings > General > Visibility, project features, permissions > Container registry`.
+To run your docker images within your vcluster, you first need to have access to a container registry. If you don't have any preferences, you can always use the container registry of LRZ GitLab. Because every LRZ GitLab repository has the possibility to additionally act as a container registry. This feature must first be enabled in the repository via `Settings > General > Visibility, project features, permissions > Container registry`.
 
 After that, create an access token for your repository so that you don't have to work with your own credentials. This can be done in `Settings > Access Tokens`. For the scope, you need to select `write_registry` and `read_registry`. Also select the role "Developer".
 
