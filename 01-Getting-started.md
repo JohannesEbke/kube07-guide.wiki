@@ -3,7 +3,7 @@
 2. Push the button with the plus icon. The sidebar for creating a vcluster will open
 3. Enter a name in the form and click on create
 
-**Info:** The name of the vcluster is created with the username as a prefix: vcluster-\<username\>-\<entered name\>
+**Note:** Even though the entered name is displayed in the vcluster table, the actual name of the created vcluster contains the username as a prefix: \<username\>-\<entered name\>
 
 
 # Connect to vcluster
