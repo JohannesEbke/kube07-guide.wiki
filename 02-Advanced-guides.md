@@ -66,7 +66,7 @@ You can read more about this topic [here](https://kubernetes.io/docs/tasks/confi
 # Host web service inside a vcluster
 **Note**: You must be in eduVPN in order to work with vclusters
 
-To host a web service inside your vcluster which is accessible inside the network of the university, you simply have to create a Kubernetes Service with the name `http` which points at your desired pod. 
+To host a web service inside your vcluster which is accessible inside the network of the university, you simply have to create a Kubernetes Service with the name `http` in the default namespace which points at your desired pod. 
 
 An example service can look like this:
 
