@@ -24,11 +24,15 @@ To temporally run commands on the vcluster, you need to set the `KUBECONFIG` env
 export KUBECONFIG=~/Downloads/kubeconfig.yaml
 ```
 
-# Putting vClusters to sleep and waking them up
-**Note:** The development of the vCluster sleep-state is still ongoing. Keep in mind that unexpected behaviours and / or errors may occur! Should you encounter any problems, please contact Prof. Dr. Johannes Ebke.
+# Downloading vCluster data
+**Note:** The development of this section is still ongoing. Keep in mind that unexpected behaviours and / or errors may occur! Should you encounter any problems, please contact Prof. Dr. Johannes Ebke.
+When downloading the vCluster data, a tar-archive containing the data of all mounted persistent-volume-claims inside the vCluster is created. No existing or mounted persistent-volume-claims will result in an empty archive.
 
+# Putting vClusters to sleep and waking them up
+**Note:** The development of this section is still ongoing. Keep in mind that unexpected behaviours and / or errors may occur! Should you encounter any problems, please contact Prof. Dr. Johannes Ebke.
 ## Sleeping vClusters
-When you put a vCluster to sleep, all pods get terminated, including the k3s-pod that runs the virtual Kubernetes cluster. In this suspended state, the vCluster can not be interacted with and is essentially "Asleep". This can be useful for blocking access to services running in your vCluster without needing to delete and rebuild it. Once you want to reenable access, you won't have to change configurations.
+When you put a vCluster to sleep, all pods get terminated, including the k3s-pod that runs the virtual Kubernetes cluster. In this suspended state, the vCluster can not be interacted with and is essentially "Asleep". This can be useful for blocking access to services running in your vCluster without needing to delete and rebuild it.  
+**Keep in mind**: Pods that are created directly in the vCluster, without being managed by Deployments, Daemon-, Replica-, or Stateful-Sets, will be lost and won't be recreated on wake-up!
 
 ## Waking up a vCluster
-Waking a vCluster reinstates the k3s-pod, which in turn deploys all other pods, essentially redeploying the vCluster as it was before being put to sleep.
+Waking a vCluster reinstates the k3s-pod, which in turn leads to Deployments, Daemon-, Replica- and Stateful-Sets recreating the corresponding pods.
