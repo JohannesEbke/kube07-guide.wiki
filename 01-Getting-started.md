@@ -26,6 +26,7 @@ export KUBECONFIG=~/Downloads/kubeconfig.yaml
 
 # Downloading vCluster data
 **Note:** The development of this section is still ongoing. Keep in mind that unexpected behaviours and / or errors may occur! Should you encounter any problems, please contact Prof. Dr. Johannes Ebke.  
+
 When downloading the vCluster data, a tar-archive containing the data of all mounted persistent-volume-claims inside the vCluster is created. No existing or mounted persistent-volume-claims will result in an empty archive.
 
 # Putting vClusters to sleep and waking them up
