@@ -91,3 +91,41 @@ Thus, you can access your web service via `https://<username>-<vcluster name>.la
 
 # Automate deployment with vcluster + GitLab pipeline + kaniko
 Coming soon...
+
+# Create a GitLab Runner
+
+ - Create and connect to a new vcluster [as described here](01-Getting-started#create-vcluster)
+ - Go to your GitLab instance to your project or group and add a new runner. You should get a `Runner Authentication Token`, this is not the same as a `Registration Token` (see [the corresponding GitLab docs](https://docs.gitlab.com/runner/register/)). Make sure your runner is configured to pick up all jobs (that is, the checkmark "run untagged jobs" is checked).
+ - Create a file on your machine called `config.yaml` with the following contents:
+
+```
+gitlabUrl: https://gitlab.lrz.de/
+runnerToken: <insert token here>
+
+rbac:
+  enable: true
+  create: true
+  rules:
+    - apiGroups: [""]
+      resources: ["pods"]
+      verbs: ["list", "get", "watch", "create", "delete"]
+    - apiGroups: [""]
+      resources: ["pods/exec"]
+      verbs: ["create"]
+    - apiGroups: [""]
+      resources: ["pods/log"]
+      verbs: ["get"]
+    - apiGroups: [""]
+      resources: ["pods/attach"]
+      verbs: ["list", "get", "create", "delete", "update"]
+    - apiGroups: [""]
+      resources: ["secrets"]
+      verbs: ["list", "get", "create", "delete", "update"]
+    - apiGroups: [""]
+      resources: ["configmaps"]
+      verbs: ["list", "get", "create", "delete", "update"]
+```
+
+----
+
+Finally, follow the instructions here: [Installing GitLab Runner using the Helm Chart](https://docs.gitlab.com/runner/install/kubernetes.html)
